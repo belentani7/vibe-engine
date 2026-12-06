@@ -10,9 +10,13 @@ Un núcleo galáctico procedural en tiempo real: **WebGL2 + Three.js + GLSL**, a
 
 ![stack](https://img.shields.io/badge/WebGL2-Three.js-7cf7ff?style=flat-square)
 ![lang](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square)
+![java](https://img.shields.io/badge/Java-21-orange?style=flat-square)
 ![build](https://img.shields.io/badge/Vite-8-646cff?style=flat-square)
-![tests](https://img.shields.io/badge/Vitest-unit-6e9f18?style=flat-square)
+![tests](https://img.shields.io/badge/Vitest-17%20tests-6e9f18?style=flat-square)
+![tests](https://img.shields.io/badge/JUnit-16%20tests-25a162?style=flat-square)
 ![deploy](https://img.shields.io/badge/GitHub%20Pages-live-2ea44f?style=flat-square)
+![vercel](https://img.shields.io/badge/Vercel-live-000000?style=flat-square)
+[![CI](https://github.com/belentani7/vibe-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/belentani7/vibe-engine/actions/workflows/ci.yml)
 
 ---
 

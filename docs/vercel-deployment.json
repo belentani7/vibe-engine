@@ -6,9 +6,9 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "productionUrl": "https://vibe-engine-chi.vercel.app",
-  "deploymentUrl": "https://vibe-engine-gw2i2b0uu-belentani7pedro-6758s-projects.vercel.app",
+  "deploymentUrl": "https://vibe-engine-qwzfe5dl1-belentani7pedro-6758s-projects.vercel.app",
   "gitRepository": "https://github.com/belentani7/vibe-engine",
-  "deployedAt": "2026-12-06T01:41:29Z",
+  "deployedAt": "2026-12-06T01:52:00Z",
   "verified": {
     "status": 200,
     "title": "BELENTANI · Vibe Engine"
