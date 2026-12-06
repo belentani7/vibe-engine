@@ -45,6 +45,7 @@ const createRenderer = (profile: QualityProfile): THREE.WebGLRenderer => {
 export class App {
   private readonly container: HTMLElement;
   private readonly profile: QualityProfile;
+  private readonly reducedMotion: boolean;
   private readonly renderer: THREE.WebGLRenderer;
   private readonly scene = new THREE.Scene();
   private readonly camera: THREE.PerspectiveCamera;
@@ -68,11 +69,12 @@ export class App {
 
   constructor(container: HTMLElement) {
     this.container = container;
+    this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     this.profile = computeQuality({
       devicePixelRatio: window.devicePixelRatio || 1,
       hardwareConcurrency: navigator.hardwareConcurrency || 4,
-      reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      reducedMotion: this.reducedMotion,
       viewportWidth: window.innerWidth,
       webgl2: supportsWebGL2(),
       gpuTier: detectGpuTier(),
@@ -151,8 +153,9 @@ export class App {
       this.elapsed += delta;
       const target = this.audio.getLevel();
       this.energy = damp(this.energy, target, 5, delta);
-      this.galaxy.update(this.elapsed, delta, this.energy);
-      this.starfield.update(delta);
+      const motion = this.reducedMotion ? 0.15 : 1;
+      this.galaxy.update(this.elapsed * motion, delta * motion, this.energy);
+      this.starfield.update(delta * motion);
       this.controls.autoRotateSpeed = 0.3 + this.energy * 1.2;
       this.controls.update();
       this.postfx?.setBlend(this.energy);
@@ -235,11 +238,13 @@ export class App {
 
   private onKeyDown = (event: KeyboardEvent): void => {
     const target = event.target;
-    if (
-      target instanceof HTMLElement &&
-      (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))
-    ) {
-      return;
+    if (target instanceof HTMLElement) {
+      if (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) {
+        return;
+      }
+      if (event.code === 'Space' && target.closest('button, a, [role="button"]')) {
+        return;
+      }
     }
 
     if (event.code === 'Space') {

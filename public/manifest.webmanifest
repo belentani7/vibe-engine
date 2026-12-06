@@ -1,0 +1,19 @@
+{
+  "name": "BELENTANI · Vibe Engine",
+  "short_name": "Vibe Engine",
+  "description": "Galaxia procedural en tiempo real con WebGL2, shaders GLSL, audio reactivo a 432 Hz y calidad adaptativa.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#03020a",
+  "theme_color": "#03020a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

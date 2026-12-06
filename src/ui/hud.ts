@@ -7,7 +7,6 @@ export interface HudHandlers {
 const MARKUP = `
   <div class="hud">
     <header class="hud__header">
-      <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> BELENTANI · OMEGA</p>
       <h1 class="title">Vibe <em>Engine</em></h1>
       <p class="lede">Un núcleo procedural en tiempo real. Arrastra para orbitar, rueda para acercarte
         y activa el drone a 432&nbsp;Hz.</p>
@@ -15,18 +14,19 @@ const MARKUP = `
 
     <div class="hud__footer">
       <div class="hud__controls" role="group" aria-label="Controles de la escena">
-        <button type="button" class="btn" data-action="sound" aria-pressed="false">
-          <span class="btn__key" aria-hidden="true">01</span><span class="btn__label" data-label="sound">Sonido</span>
+        <button type="button" class="btn" data-action="sound" aria-pressed="false" aria-keyshortcuts="S">
+          <span class="btn__key" aria-hidden="true">S</span><span class="btn__label" data-label="sound">Sonido</span>
         </button>
-        <button type="button" class="btn" data-action="pause" aria-pressed="false">
-          <span class="btn__key" aria-hidden="true">02</span><span class="btn__label" data-label="pause">Pausa</span>
+        <button type="button" class="btn" data-action="pause" aria-pressed="false" aria-keyshortcuts="Space">
+          <span class="btn__key" aria-hidden="true">Espacio</span><span class="btn__label" data-label="pause">Pausa</span>
         </button>
-        <button type="button" class="btn" data-action="fullscreen" aria-pressed="false">
-          <span class="btn__key" aria-hidden="true">03</span><span class="btn__label" data-label="fullscreen">Pantalla</span>
+        <button type="button" class="btn" data-action="fullscreen" aria-pressed="false" aria-keyshortcuts="F">
+          <span class="btn__key" aria-hidden="true">F</span><span class="btn__label" data-label="fullscreen">Pantalla</span>
         </button>
       </div>
 
       <footer class="hud__status">
+        <span class="stat stat--brand">BELENTANI</span>
         <span class="stat"><b data-fps>0</b> fps</span>
         <span class="stat">calidad <b data-quality>—</b></span>
         <span class="hint">drag · orbit&nbsp;&nbsp;|&nbsp;&nbsp;scroll · zoom</span>
@@ -93,7 +93,7 @@ export class Hud {
   setSound(on: boolean): void {
     this.soundButton.setAttribute('aria-pressed', String(on));
     this.soundButton.dataset.state = on ? 'on' : 'off';
-    this.soundLabel.textContent = on ? 'Sonido on' : 'Sonido';
+    this.soundLabel.textContent = on ? 'Sonido activo' : 'Sonido';
   }
 
   setPaused(paused: boolean): void {
