@@ -1,6 +1,6 @@
 # BELENTANI · Vibe Engine
 
-**[▶ Demo en vivo](https://belentani7.github.io/vibe-engine/)** · [www.belentani.es/vibe-engine](https://www.belentani.es/vibe-engine/)
+**Demo:** [GitHub Pages](https://belentani7.github.io/vibe-engine/) · [Vercel](https://vibe-engine-chi.vercel.app) · [www.belentani.es/vibe-engine](https://www.belentani.es/vibe-engine/)
 
 ![Vibe Engine — galaxia procedural en WebGL2](docs/preview.png)
 
@@ -51,16 +51,33 @@ npm run build
 npm run preview
 ```
 
+## API Java 21 (opcional)
+
+El directorio [`server/`](server/README.md) contiene un servicio **Spring Boot 3.5** que replica el contrato determinista del renderer:
+
+```bash
+mvn -B -ntp -f server/pom.xml verify
+java -jar server/target/vibe-engine-api-1.0.0.jar
+# GET  /api/v1/health
+# GET  /api/v1/galaxy/config
+# POST /api/v1/galaxy/points
+# POST /api/v1/quality/evaluate
+# GET  /swagger-ui.html
+```
+
+Incluye validación Jakarta, manejo de errores sin fugas, OpenAPI, CORS y `Dockerfile` multi-stage. **16 tests** JUnit/MockMvc cubren determinismo, límites, validación y las cuatro resoluciones de calidad.
+
 ## Verificación
 
 ```bash
-npm run typecheck   # tsc --noEmit (strict, sin any implícitos)
-npm run test:run    # Vitest: calidad adaptativa + matemática procedural
-npm run build       # bundle de producción
-npm run check       # las tres cosas en orden
+npm run typecheck                      # tsc --noEmit (strict)
+npm run test:run                       # Vitest: 17 tests
+npm run build                          # bundle de producción
+npm run check                          # typecheck + tests + build
+mvn -B -ntp -f server/pom.xml verify   # Java: 16 tests + jar
 ```
 
-La integración continua (`.github/workflows/ci.yml`) ejecuta `typecheck`, tests y build en cada push y pull request. El despliegue (`.github/workflows/deploy.yml`) publica `dist/` en GitHub Pages; `vercel.json` permite el mismo build en Vercel sin configuración extra.
+La integración continua (`.github/workflows/ci.yml`) ejecuta ambos mundos en cada push y pull request. El despliegue (`.github/workflows/deploy.yml`) publica `dist/` en GitHub Pages. En Vercel el proyecto está desplegado en [vibe-engine-chi.vercel.app](https://vibe-engine-chi.vercel.app); los metadatos exportados viven en [`docs/vercel-projects.json`](docs/vercel-projects.json) y [`docs/vercel-deployment.json`](docs/vercel-deployment.json).
 
 ## Arquitectura
 
@@ -81,6 +98,16 @@ src/
 │   └── hud.ts              # overlay accesible y estado
 └── utils/
     └── math.ts             # clamp, lerp, damp, PRNG mulberry32, espiral
+
+server/                     # API Java 21 + Spring Boot 3.5
+├── pom.xml
+├── Dockerfile
+└── src/
+    ├── main/java/com/belentani/vibeengine/
+    │   ├── api/            # controller, DTOs, exception handler
+    │   ├── domain/         # GalaxyService, QualityService, Mulberry32
+    │   └── config/         # OpenAPI, CORS
+    └── test/java/          # JUnit 5 + MockMvc
 ```
 
 ## Decisiones de rendimiento
@@ -92,7 +119,7 @@ src/
 
 ## Alcance y límites
 
-- Esto es una **pieza visual**, no un producto con backend ni cuentas. No recoge datos, no usa cookies y no llama a servicios externos.
+- La demo desplegada es **estática**: no recoge datos, no usa cookies y no llama a servicios externos. El API Java es un módulo opcional y no está hosteado públicamente.
 - El audio es un drone sintético generado en el navegador; no reproduce archivos.
 - Los números de partículas son presupuestos de render, no benchmarks universales: el rendimiento real depende de GPU, driver y resolución.
 

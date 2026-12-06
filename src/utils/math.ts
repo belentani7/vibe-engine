@@ -52,7 +52,10 @@ export const spiralPoint = (
   const safeArms = Math.max(1, Math.floor(armCount));
   const perArm = Math.max(1, Math.ceil(count / safeArms));
   const arm = index % safeArms;
-  const step = Math.floor(index / safeArms) / Math.max(1, perArm - 1);
+  const step =
+    perArm === 1
+      ? index / Math.max(1, count - 1)
+      : Math.floor(index / safeArms) / (perArm - 1);
   const t = clamp(step, 0, 1);
 
   const angle = (arm / safeArms) * Math.PI * 2 + t * spin * Math.PI * 2;

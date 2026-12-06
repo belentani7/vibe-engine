@@ -1,0 +1,16 @@
+{
+  "provider": "vercel",
+  "scope": "belentani7pedro-6758s-projects",
+  "project": "vibe-engine",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "productionUrl": "https://vibe-engine-chi.vercel.app",
+  "deploymentUrl": "https://vibe-engine-gw2i2b0uu-belentani7pedro-6758s-projects.vercel.app",
+  "gitRepository": "https://github.com/belentani7/vibe-engine",
+  "deployedAt": "2026-12-06T01:41:29Z",
+  "verified": {
+    "status": 200,
+    "title": "BELENTANI · Vibe Engine"
+  }
+}

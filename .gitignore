@@ -4,12 +4,17 @@ node_modules/
 # build output
 dist/
 coverage/
+server/target/
+
+# audit workspace (cloned repos are not committed)
+audit/repos/
 
 # local env & secrets
 .env
 .env.*
 !.env.example
 *.local
+.vercel/
 
 # logs & caches
 *.log
@@ -23,3 +28,6 @@ coverage/
 Thumbs.db
 .idea/
 .vscode/
+
+.vercel
+.env*

@@ -1,0 +1,248 @@
+﻿[
+    {
+        "name":  "vibe-engine",
+        "productionUrl":  "https://vibe-engine-chi.vercel.app",
+        "updatedAt":  "2026-12-06T01:41:29.325Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "belentani-portfolio",
+        "productionUrl":  "https://belentani-portfolio.vercel.app",
+        "updatedAt":  "2026-12-05T07:13:26.104Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "belentani.es",
+        "productionUrl":  "https://belentanies.vercel.app",
+        "updatedAt":  "2026-12-05T07:07:35.741Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "belentani.cv-ai",
+        "productionUrl":  "https://belentanicv-ai.vercel.app",
+        "updatedAt":  "2026-12-05T05:47:21.898Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "assurance-pvcu",
+        "productionUrl":  "https://assurance-pvcu.vercel.app",
+        "updatedAt":  "2026-12-05T05:03:57.489Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "agent-control-plane",
+        "productionUrl":  "https://agent-control-plane-blond.vercel.app",
+        "updatedAt":  "2026-12-05T03:46:58.070Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "diamante-fotorealista",
+        "productionUrl":  "https://diamante-fotorealista.vercel.app",
+        "updatedAt":  "2026-12-05T03:46:52.955Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "belentani-omega-ultra",
+        "productionUrl":  "https://belentani-omega-ultra.vercel.app",
+        "updatedAt":  "2026-12-05T03:46:46.450Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "open-school",
+        "productionUrl":  "https://open-school-sage.vercel.app",
+        "updatedAt":  "2026-12-05T03:37:13.358Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "judas-experience",
+        "productionUrl":  "https://judas-experience.vercel.app",
+        "updatedAt":  "2026-12-05T03:37:09.884Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "belentani-barcelona",
+        "productionUrl":  "https://belentani-barcelona.vercel.app",
+        "updatedAt":  "2026-12-05T00:28:36.216Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "heyduck",
+        "productionUrl":  "https://heyduck.vercel.app",
+        "updatedAt":  "2026-12-05T00:03:03.782Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "manosabiertas",
+        "productionUrl":  "https://manosabiertas-nine.vercel.app",
+        "updatedAt":  "2026-12-04T23:21:49.709Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "omega-web",
+        "productionUrl":  "https://omega-web.vercel.app",
+        "updatedAt":  "2026-12-04T20:32:02.155Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "belentani-webgl-engine",
+        "productionUrl":  "https://belentani-webgl-engine.vercel.app",
+        "updatedAt":  "2026-12-04T19:17:38.854Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "ctg-psicologia-next",
+        "productionUrl":  "https://ctg-psicologia-next.vercel.app",
+        "updatedAt":  "2026-12-04T14:35:14.407Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "psycho-decode-ai",
+        "productionUrl":  "https://psycho-decode-ai.vercel.app",
+        "updatedAt":  "2026-12-04T14:31:49.487Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "meta-skill",
+        "productionUrl":  "https://meta-skill-three.vercel.app",
+        "updatedAt":  "2026-12-04T14:31:46.680Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "arte-que-veste",
+        "productionUrl":  "https://arte-que-veste.vercel.app",
+        "updatedAt":  "2026-12-04T14:02:18.822Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "aprende-brasil",
+        "productionUrl":  "https://aprende-brasil-belentani7pedro-6758s-projects.vercel.app",
+        "updatedAt":  "2026-12-04T14:01:28.657Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "cli-that-thing",
+        "productionUrl":  "https://cli-that-thing.vercel.app",
+        "updatedAt":  "2026-12-04T14:01:11.196Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "mentorai-windows",
+        "productionUrl":  "https://mentorai-windows.vercel.app",
+        "updatedAt":  "2026-12-04T14:00:44.602Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "cinematic-prompt-formatter",
+        "productionUrl":  "https://cinematic-prompt-formatter.vercel.app",
+        "updatedAt":  "2026-12-04T13:57:27.145Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "ace-step-ui",
+        "productionUrl":  "https://ace-step-ui-psi.vercel.app",
+        "updatedAt":  "2026-12-04T13:57:25.977Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "lumena",
+        "productionUrl":  "https://lumena-six.vercel.app",
+        "updatedAt":  "2026-12-04T13:57:15.279Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "open-manus",
+        "productionUrl":  "https://open-manus-red.vercel.app",
+        "updatedAt":  "2026-12-04T13:55:52.225Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "belentani-design-system",
+        "productionUrl":  "https://belentani-design-system.vercel.app",
+        "updatedAt":  "2026-12-04T13:54:40.788Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "qr-pro-enterprise",
+        "productionUrl":  "https://qr-pro-enterprise.vercel.app",
+        "updatedAt":  "2026-11-26T10:38:04.651Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "entrenador-jorge-bcn",
+        "productionUrl":  "https://entrenador-jorge-bcn.vercel.app",
+        "updatedAt":  "2026-11-25T06:48:30.024Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "opendesign",
+        "productionUrl":  "https://opendesign-belentani7pedro-6758s-projects.vercel.app",
+        "updatedAt":  "2026-11-25T06:20:52.123Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "repopilot-gobernanza-repos",
+        "productionUrl":  "https://repopilot-gobernanza-repos.vercel.app",
+        "updatedAt":  "2026-11-25T04:17:41.003Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "lingua-aberta",
+        "productionUrl":  "https://lingua-aberta.vercel.app",
+        "updatedAt":  "2026-11-25T02:54:21.471Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "linguaforge",
+        "productionUrl":  "https://linguaforge-eta.vercel.app",
+        "updatedAt":  "2026-11-25T02:45:19.518Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "llm-vfx-orchestrator",
+        "productionUrl":  "https://llm-vfx-orchestrator.vercel.app",
+        "updatedAt":  "2026-11-24T20:57:39.152Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "belentani-webs-historicas",
+        "productionUrl":  "https://belentani-webs-historicas.vercel.app",
+        "updatedAt":  "2026-11-22T01:08:39.226Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "duck-a-gema-1-lab",
+        "productionUrl":  "https://duck-a-gema-1-lab.vercel.app",
+        "updatedAt":  "2026-11-22T01:08:10.339Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "cv-studio",
+        "productionUrl":  "https://cv-studio-theta-blue.vercel.app",
+        "updatedAt":  "2026-11-22T01:07:29.351Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "carquidec",
+        "productionUrl":  "https://carquidec.vercel.app",
+        "updatedAt":  "2026-11-22T00:56:35.717Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "raco-patricia-premium",
+        "productionUrl":  "https://raco-patricia-premium.vercel.app",
+        "updatedAt":  "2026-11-22T00:56:15.504Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "belentani-omega",
+        "productionUrl":  "https://belentani-omega.vercel.app",
+        "updatedAt":  "2026-11-22T00:56:03.137Z",
+        "nodeVersion":  "26.x"
+    },
+    {
+        "name":  "belentani-galactic-omniverse",
+        "productionUrl":  "https://belentani-galactic-omniverse.vercel.app",
+        "updatedAt":  "2026-11-22T00:55:54.959Z",
+        "nodeVersion":  "26.x"
+    }
+]
