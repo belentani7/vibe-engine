@@ -120,6 +120,9 @@ export class App {
       onSound: () => void this.toggleSound(),
       onPause: () => this.togglePause(),
       onFullscreen: () => void this.toggleFullscreen(),
+      onSelectPlatform: (platform) => {
+        console.log(`Cargando plataforma unificada: ${platform}`);
+      },
     });
     this.hud.setQuality(TIER_LABEL[this.profile.tier]);
 

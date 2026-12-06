@@ -145,13 +145,43 @@ body {
   color: var(--muted);
 }
 
-.hud__controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
+.hud-platforms {
+  margin-top: 1rem;
   pointer-events: auto;
-  align-self: flex-end;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-width: 320px;
 }
+
+.platforms-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.platforms-select {
+  appearance: none;
+  width: 100%;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(12, 10, 26, 0.75);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+  outline: none;
+  transition: border-color 160ms ease;
+}
+
+.platforms-select:hover {
+  border-color: rgba(124, 247, 255, 0.5);
+}
+
 
 .btn {
   appearance: none;
