@@ -6,29 +6,29 @@ export interface HudHandlers {
 }
 
 const PLATFORMS_LIST = [
-  "001. Omega Immersive Portal",
-  "002. Secure-T Enterprise Trust & Safety",
-  "003. MiMo-Code Multi-Agent Engine",
-  "004. CLI-Anything Orchestrator",
-  "005. Belentani Audio & Judas Ritual",
-  "006. Psychodecode Safety Auditing",
-  "007. Superpowers OS Metaharness",
-  "008. CUDA-Q Quantum Neural Bridge",
-  "009. OpenHands Autonomous Workspace",
-  "010. NeMo-Retriever Knowledge Graph",
-  "011-500. Belentani Unified Enterprise Cluster"
+  "001. Belentani Official Artist & Singer Portal (Judas / Omega)",
+  "002. Omega Immersive 3D WebGL Portal (belentani.es)",
+  "003. Secure-T Enterprise Trust & Safety Moderation Suite",
+  "004. MiMo-Code Multi-Agent AI Systems Engine",
+  "005. CLI-Anything Intelligent Terminal Wrapper",
+  "006. Psychodecode Safety Auditing & Prompt Hardening",
+  "007. Superpowers OS Autonomous Metaharness",
+  "008. CUDA-Q & TensorRT Hardware Acceleration Pipeline",
+  "009. OpenHands Autonomous Coding Agent Workspace",
+  "010. NeMo-Retriever Neural Knowledge Graph",
+  "011-500. Belentani Unified Global SaaS Platform Cluster"
 ];
 
 const MARKUP = `
   <div class="hud">
     <header class="hud__header">
-      <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> PEDRO MARCOS SANTOS BELENTANI · 500 PLATFORMS SAAS</p>
+      <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> PEDRO MARCOS SANTOS BELENTANI · CANTANTE & INGENIERO AI</p>
       <h1 class="title">BELENTANI <em>OMEGA</em></h1>
-      <p class="lede">Cantante, Ingeniero de Sistemas AI y Tecnólogo Creativo (WebGL + Audio 432Hz). Explora el ecosistema unificado.</p>
+      <p class="lede">Cantante, Productor Musical ("Judas"), Especialista en Trust & Safety e Ingeniero de Sistemas AI (Madrid / Barcelona). Arquitectura SaaS WebGL inmersiva de 500 plataformas unificadas.</p>
     </header>
 
     <div class="hud-platforms">
-      <label for="platform-select" class="platforms-label">Plataforma Activa (500 Unificadas):</label>
+      <label for="platform-select" class="platforms-label">Portal / Plataforma Activa (1 de 500):</label>
       <select id="platform-select" class="platforms-select">
         ${PLATFORMS_LIST.map(p => `<option value="${p}">${p}</option>`).join('')}
       </select>
@@ -37,7 +37,7 @@ const MARKUP = `
     <div class="hud__footer">
       <div class="hud__controls" role="group" aria-label="Controles de la escena">
         <button type="button" class="btn" data-action="sound" aria-pressed="false">
-          <span class="btn__key" aria-hidden="true">01</span><span class="btn__label" data-label="sound">Sonido 432Hz</span>
+          <span class="btn__key" aria-hidden="true">01</span><span class="btn__label" data-label="sound">Ritual 432Hz (Judas)</span>
         </button>
         <button type="button" class="btn" data-action="pause" aria-pressed="false">
           <span class="btn__key" aria-hidden="true">02</span><span class="btn__label" data-label="pause">Pausa</span>
@@ -50,11 +50,11 @@ const MARKUP = `
       <footer class="hud__status">
         <span class="stat"><b data-fps>0</b> fps</span>
         <span class="stat">core <b data-quality>—</b></span>
-        <span class="hint">belentani.es · immersive SaaS cluster</span>
+        <span class="hint">belentani.es · artista & sistemas · 500 SaaS</span>
       </footer>
     </div>
   </div>
-  <div class="loader" data-loader><span>Cargando Ecosistema Belentani (500 Plataformas)…</span></div>
+  <div class="loader" data-loader><span>Cargando Universo Artístico y Tecnológico de Belentani…</span></div>
 `;
 
 const requireElement = <T extends Element>(root: ParentNode, selector: string): T => {
@@ -125,7 +125,7 @@ export class Hud {
   setSound(on: boolean): void {
     this.soundButton.setAttribute('aria-pressed', String(on));
     this.soundButton.dataset.state = on ? 'on' : 'off';
-    this.soundLabel.textContent = on ? 'Audio 432Hz ON' : 'Sonido 432Hz';
+    this.soundLabel.textContent = on ? 'Judas 432Hz ON' : 'Ritual 432Hz (Judas)';
   }
 
   setPaused(paused: boolean): void {
