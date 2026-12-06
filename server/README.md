@@ -20,6 +20,16 @@ docker build -t vibe-engine-api server
 docker run --rm -p 8080:8080 vibe-engine-api
 ```
 
+CI publishes the image to GHCR on every change under `server/`:
+
+```bash
+docker pull ghcr.io/belentani7/vibe-engine-api:latest
+docker run --rm -p 8080:8080 ghcr.io/belentani7/vibe-engine-api:latest
+```
+
+The package is pushed by `GITHUB_TOKEN`; set its visibility to **public** in the package
+settings if anonymous pulls are desired.
+
 ## Endpoints
 
 | Método | Ruta | Descripción |

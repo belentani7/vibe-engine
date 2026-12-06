@@ -71,6 +71,12 @@ java -jar server/target/vibe-engine-api-1.0.0.jar
 
 Incluye validación Jakarta, manejo de errores sin fugas, OpenAPI, CORS y `Dockerfile` multi-stage. **16 tests** JUnit/MockMvc cubren determinismo, límites, validación y las cuatro resoluciones de calidad.
 
+## Auditoría de repositorios (200)
+
+`tools/clone-audit-dedupe.ps1` clona en shallow los repositorios de una cuenta, calcula SHA-256 y detecta duplicación cruzada **sin borrar nada**. Informe completo: [`audit/REPORT.md`](audit/REPORT.md) · [`audit/report.json`](audit/report.json).
+
+Resultado del 2026-12-06: **197 repos auditados**, 0 fallos, 3 omitidos por tamaño (>120 MB), **429 hashes duplicados** entre repos, **40 pares** con contenido compartido, 1 candidato claro a archivar (`belentani-Omega`) y **139 repos sin código de texto** (posibles placeholders). Hallazgo de seguridad: `belentani-school-unificado/firebase-applet-config.json` contiene una API key de Google/Firebase; conviene restringirla por referrer y API.
+
 ## Verificación
 
 ```bash

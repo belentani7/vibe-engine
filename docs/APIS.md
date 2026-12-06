@@ -9,6 +9,7 @@ This repository is deliberately explicit about every external surface it touches
 | GitHub REST / GraphQL | `gh` CLI, `scripts/profile_evidence.py` (profile repo), `tools/clone-audit-dedupe.ps1` | `GH_TOKEN` / `GITHUB_TOKEN` from the environment; never written to the repo |
 | GitHub Actions | `.github/workflows/ci.yml`, `deploy.yml` | `GITHUB_TOKEN` provided by the runner |
 | Vercel | production deploy, project listing | Vercel CLI session (OIDC project token downloaded to `.env.local`, git-ignored) |
+| GHCR | Java API container image `ghcr.io/belentani7/vibe-engine-api` | `GITHUB_TOKEN` with `packages: write` in Actions |
 | Maven Central | Spring Boot, springdoc, JUnit dependencies | public |
 | npm registry | Vite, Three.js, Vitest | public |
 

@@ -39,7 +39,8 @@ Write-Host "Listing repositories for $Owner ..."
 $repos = gh repo list $Owner --limit $MaxRepos --json name,visibility,diskUsage,primaryLanguage,description,updatedAt,defaultBranchRef | ConvertFrom-Json
 if (-not $repos) { throw "No repositories returned by gh." }
 
-$env:GH_TOKEN = (gh auth token).Trim()
+$ghToken = (gh auth token).Trim()
+$env:GH_TOKEN = $ghToken
 if (Test-Path -LiteralPath $AskPass) { $env:GIT_ASKPASS = $AskPass }
 $env:GIT_TERMINAL_PROMPT = "0"
 
@@ -63,13 +64,13 @@ $skipDirPatterns = @(
     "\\\.git\\", "\\node_modules\\", "\\target\\", "\\dist\\", "\\build\\",
     "\\\.next\\", "\\vendor\\", "\\\.venv\\", "\\venv\\", "\\\.cache\\", "\\coverage\\"
 )
-$secretPatterns = @(
-    'sk-[A-Za-z0-9]{20,}',
-    'gho_[A-Za-z0-9]{20,}',
-    'ghp_[A-Za-z0-9]{20,}',
-    'AKIA[0-9A-Z]{16}',
-    'AIza[0-9A-Za-z_\-]{30,}',
-    '-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----'
+$secretRules = @(
+    @{ label = "openai_like"; regex = 'sk-[A-Za-z0-9]{20,}' },
+    @{ label = "github_oauth"; regex = 'gho_[A-Za-z0-9]{20,}' },
+    @{ label = "github_pat"; regex = 'ghp_[A-Za-z0-9]{20,}' },
+    @{ label = "aws_access_key"; regex = 'AKIA[0-9A-Z]{16}' },
+    @{ label = "google_api_key"; regex = 'AIza[0-9A-Za-z_\-]{30,}' },
+    @{ label = "private_key_header"; regex = '-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----' }
 )
 
 $sha = [System.Security.Cryptography.SHA256]::Create()
@@ -86,6 +87,7 @@ function Get-FileSha([string]$Path) {
 $globalHashes = @{}
 $repoOrder = New-Object System.Collections.Generic.List[string]
 $repoRecord = @{}
+$secretFindings = New-Object System.Collections.Generic.List[object]
 
 $index = 0
 foreach ($repo in $repos) {
@@ -105,10 +107,17 @@ foreach ($repo in $repos) {
         $status = "existing"
     } else {
         Write-Host ("[{0}/{1}] clone {2} ({3} MB)" -f $index, $repos.Count, $name, $sizeMb)
-        $cloneOutput = & git clone --depth 1 --single-branch --quiet ("https://github.com/{0}/{1}.git" -f $Owner, $name) $dest 2>&1
+        $publicUrl = "https://github.com/{0}/{1}.git" -f $Owner, $name
+        $cloneUrl = "https://x-access-token:{0}@github.com/{1}/{2}.git" -f $ghToken, $Owner, $name
+        & git -c credential.helper= clone --depth 1 --single-branch --quiet $cloneUrl $dest 2>&1 | Out-Null
         if ($LASTEXITCODE -ne 0) {
             $status = "clone_failed"
-            Write-Warning ("clone failed: {0} :: {1}" -f $name, ($cloneOutput -join " "))
+            Write-Warning ("clone failed: {0} (git exit {1})" -f $name, $LASTEXITCODE)
+            if (Test-Path -LiteralPath (Join-Path $dest ".git\config")) {
+                & git -C $dest remote set-url origin $publicUrl 2>$null
+            }
+        } else {
+            & git -C $dest remote set-url origin $publicUrl 2>$null
         }
     }
 
@@ -170,8 +179,15 @@ foreach ($repo in $repos) {
                 try {
                     $content = Get-Content -LiteralPath $file.FullName -Raw -ErrorAction Stop
                     if ($content) {
-                        foreach ($pattern in $secretPatterns) {
-                            $secretHits += ([regex]::Matches($content, $pattern)).Count
+                        $relPath = $file.FullName.Substring($dest.Length).TrimStart("\")
+                        foreach ($rule in $secretRules) {
+                            $hits = [regex]::Matches($content, $rule.regex)
+                            if ($hits.Count -gt 0) {
+                                $secretHits += $hits.Count
+                                $secretFindings.Add([pscustomobject]@{
+                                    repo = $name; file = $relPath; rule = $rule.label; count = $hits.Count
+                                })
+                            }
                         }
                     }
                 } catch { }
@@ -263,14 +279,17 @@ foreach ($entry in $pairShared.GetEnumerator()) {
     $shared = $entry.Value
     $containment = [math]::Round($shared / [double][math]::Min($sa, $sb), 3)
     $jaccard = [math]::Round($shared / [double]($sa + $sb - $shared), 3)
-    if ($shared -ge 5 -or $containment -ge 0.15) {
+    if ($shared -ge 3 -or ($containment -ge 0.5 -and $shared -ge 2)) {
         $pairs += [pscustomobject]@{
             a = $a; b = $b; shared = $shared
             containment = $containment; jaccard = $jaccard
         }
     }
 }
-$pairs = @($pairs | Sort-Object containment -Descending | Select-Object -First 40)
+$pairs = @($pairs |
+    Sort-Object -Property @{ Expression = "shared"; Descending = $true },
+                          @{ Expression = "containment"; Descending = $true } |
+    Select-Object -First 40)
 
 $topDuplicateFiles = @()
 foreach ($entry in $globalHashes.GetEnumerator()) {
@@ -299,19 +318,54 @@ $skipped = @($repoOrder | Where-Object { $repoRecord[$_].status -eq "skipped_lar
 $failed = @($repoOrder | Where-Object { $repoRecord[$_].status -in @("clone_failed", "missing") })
 $withSecrets = @($repoOrder | Where-Object { $repoRecord[$_].secretHits -gt 0 })
 
+$emptyRepos = @($repoOrder | Where-Object {
+    $r = $repoRecord[$_]
+    ($r.status -in @("cloned", "existing")) -and ($r.textFileCount -eq 0)
+})
+
 $archiveCandidates = @($repoOrder | Where-Object {
     $r = $repoRecord[$_]
-    ($r.status -in @("cloned", "existing")) -and ($r.textFileCount -eq 0 -or $r.duplicateRatio -ge 0.85)
-})
+    ($r.status -in @("cloned", "existing")) -and ($r.textFileCount -ge 3) -and ($r.duplicateRatio -ge 0.8)
+} | Sort-Object { $repoRecord[$_].duplicateRatio } -Descending)
 
 $modeLabel = "clone + audit"
 if ($SkipClone) { $modeLabel = "audit only" }
 
-$report = [pscustomobject]@{
+$skippedList = New-Object System.Collections.Generic.List[object]
+foreach ($item in $skipped) {
+    $skippedList.Add([pscustomobject]@{ name = [string]$item; mb = [double]$repoRecord[$item].diskUsageMb })
+}
+
+$failedList = New-Object System.Collections.Generic.List[object]
+foreach ($item in $failed) {
+    $failedList.Add([pscustomobject]@{ name = [string]$item; status = [string]$repoRecord[$item].status })
+}
+
+$secretRepoList = New-Object System.Collections.Generic.List[object]
+foreach ($item in $withSecrets) {
+    $secretRepoList.Add([pscustomobject]@{ name = [string]$item; hits = [int]$repoRecord[$item].secretHits })
+}
+
+$repoList = New-Object System.Collections.Generic.List[object]
+foreach ($item in $repoOrder) {
+    $r = $repoRecord[$item]
+    $repoList.Add([pscustomobject]@{
+        name = $r.name; visibility = $r.visibility; language = $r.language
+        diskUsageMb = $r.diskUsageMb; status = $r.status
+        fileCount = $r.fileCount; textFileCount = $r.textFileCount; totalBytes = $r.totalBytes
+        hasReadme = $r.hasReadme; hasLicense = $r.hasLicense; hasCi = $r.hasCi
+        hasTests = $r.hasTests; hasDockerfile = $r.hasDockerfile
+        hasPackageJson = $r.hasPackageJson; hasPom = $r.hasPom
+        secretHits = $r.secretHits; duplicateFiles = $r.duplicateFiles
+        duplicateRatio = $r.duplicateRatio; lastCommit = $r.lastCommit
+    })
+}
+
+$report = [ordered]@{
     generatedAt       = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
     owner             = $Owner
-    parameters        = [pscustomobject]@{ maxRepos = $MaxRepos; maxRepoMb = $MaxRepoMb; skipClone = [bool]$SkipClone }
-    summary           = [pscustomobject]@{
+    parameters        = [ordered]@{ maxRepos = $MaxRepos; maxRepoMb = $MaxRepoMb; skipClone = [bool]$SkipClone }
+    summary           = [ordered]@{
         listed = $repos.Count
         cloned = $cloned.Count
         skippedLarge = $skipped.Count
@@ -319,27 +373,20 @@ $report = [pscustomobject]@{
         reposWithSecretPatterns = $withSecrets.Count
         crossRepoDuplicateHashes = $crossRepoDup
         duplicatePairs = $pairs.Count
+        archiveCandidates = $archiveCandidates.Count
+        emptyOrNoText = $emptyRepos.Count
     }
-    skippedLarge      = @($skipped | ForEach-Object { [pscustomobject]@{ name = $_; mb = $repoRecord[$_].diskUsageMb } })
-    failed            = @($failed | ForEach-Object { [pscustomobject]@{ name = $_; status = $repoRecord[$_].status } })
-    reposWithSecrets  = @($withSecrets | ForEach-Object { [pscustomobject]@{ name = $_; hits = $repoRecord[$_].secretHits } })
+    skippedLarge      = $skippedList.ToArray()
+    failed            = $failedList.ToArray()
+    reposWithSecrets  = $secretRepoList.ToArray()
+    secretFindings    = $secretFindings.ToArray()
     archiveCandidates = $archiveCandidates
+    emptyOrNoText     = @($emptyRepos)
     duplicatePairs    = $pairs
     topDuplicateFiles = $topDuplicateFiles
-    repos             = @($repoOrder | ForEach-Object {
-        $r = $repoRecord[$_]
-        [pscustomobject]@{
-            name = $r.name; visibility = $r.visibility; language = $r.language
-            diskUsageMb = $r.diskUsageMb; status = $r.status
-            fileCount = $r.fileCount; textFileCount = $r.textFileCount; totalBytes = $r.totalBytes
-            hasReadme = $r.hasReadme; hasLicense = $r.hasLicense; hasCi = $r.hasCi
-            hasTests = $r.hasTests; hasDockerfile = $r.hasDockerfile
-            hasPackageJson = $r.hasPackageJson; hasPom = $r.hasPom
-            secretHits = $r.secretHits; duplicateFiles = $r.duplicateFiles
-            duplicateRatio = $r.duplicateRatio; lastCommit = $r.lastCommit
-        }
-    })
+    repos             = $repoList.ToArray()
 }
+$report = [pscustomobject]$report
 
 $report | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $AuditRoot "report.json") -Encoding UTF8
 
@@ -357,6 +404,7 @@ $lines.Add("- Clone failures: **$($failed.Count)**")
 $lines.Add("- Repos with secret-like patterns: **$($withSecrets.Count)**")
 $lines.Add("- Hashes duplicated across repos: **$crossRepoDup**")
 $lines.Add("- Archive candidates: **$($archiveCandidates.Count)**")
+$lines.Add("- Empty or binary-only: **$($emptyRepos.Count)**")
 $lines.Add("")
 $lines.Add("## Cloned repositories")
 $lines.Add("")
@@ -370,6 +418,20 @@ foreach ($name in ($cloned | Sort-Object)) {
     $docker = "no"; if ($r.hasDockerfile) { $docker = "yes" }
     $pct = [math]::Round($r.duplicateRatio * 100, 1)
     $lines.Add("| $($r.name) | $($r.visibility) | $($r.diskUsageMb) | $($r.language) | $readme | $ci | $tests | $docker | $($r.secretHits) | $pct |")
+}
+$lines.Add("")
+$lines.Add("## Secret-pattern findings")
+$lines.Add("")
+if ($secretFindings.Count -eq 0) {
+    $lines.Add("No matches.")
+} else {
+    $lines.Add("Values are not stored; review each file and confirm whether the match is a real credential or a detection rule.")
+    $lines.Add("")
+    $lines.Add("| Repo | File | Rule | Matches |")
+    $lines.Add("| --- | --- | --- | ---: |")
+    foreach ($finding in $secretFindings) {
+        $lines.Add("| $($finding.repo) | $($finding.file) | $($finding.rule) | $($finding.count) |")
+    }
 }
 $lines.Add("")
 $lines.Add("## Pairs with most shared content")
@@ -394,6 +456,22 @@ if ($archiveCandidates.Count -eq 0) {
         $pct = [math]::Round($r.duplicateRatio * 100, 1)
         $lines.Add("- **$name** - $pct% duplicated files, $($r.textFileCount) text files.")
     }
+}
+$lines.Add("")
+$lines.Add("## Empty or binary-only repositories")
+$lines.Add("")
+if ($emptyRepos.Count -eq 0) {
+    $lines.Add("None.")
+} else {
+    $lines.Add("These have no text/code files after excluding git, dependencies and build output. They may be placeholders or asset-only repos; they are not automatically useless.")
+    $lines.Add("")
+    $shown = 0
+    foreach ($name in $emptyRepos) {
+        if ($shown -ge 40) { break }
+        $lines.Add("- $name")
+        $shown++
+    }
+    if ($emptyRepos.Count -gt 40) { $lines.Add("- ... and $($emptyRepos.Count - 40) more") }
 }
 $lines.Add("")
 $lines.Add("## Skipped by size")
