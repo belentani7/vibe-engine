@@ -62,6 +62,21 @@ body {
   padding-bottom: max(clamp(1.2rem, 2.6vw, 3rem), env(safe-area-inset-bottom));
 }
 
+.hud {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 0;
+}
+
+.hud__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
 .overlay::before {
   content: "";
   position: absolute;

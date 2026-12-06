@@ -1,4 +1,5 @@
 export type QualityTier = 'ultra' | 'high' | 'medium' | 'low';
+export type GpuTier = 'software' | 'integrated' | 'discrete' | 'unknown';
 
 export interface QualitySignals {
   devicePixelRatio: number;
@@ -6,6 +7,7 @@ export interface QualitySignals {
   reducedMotion: boolean;
   viewportWidth: number;
   webgl2: boolean;
+  gpuTier: GpuTier;
 }
 
 export interface QualityProfile {
@@ -58,7 +60,14 @@ const PROFILES: Record<
  * same profile, and so it can be unit tested without a browser.
  */
 export const computeQuality = (signals: QualitySignals): QualityProfile => {
-  const { devicePixelRatio, hardwareConcurrency, reducedMotion, viewportWidth, webgl2 } = signals;
+  const {
+    devicePixelRatio,
+    hardwareConcurrency,
+    reducedMotion,
+    viewportWidth,
+    webgl2,
+    gpuTier,
+  } = signals;
 
   let score = 0;
   if (hardwareConcurrency >= 8) score += 2;
@@ -69,6 +78,8 @@ export const computeQuality = (signals: QualitySignals): QualityProfile => {
   if (viewportWidth >= 1200) score += 1;
 
   if (reducedMotion) score = Math.min(score, 1);
+  if (gpuTier === 'integrated') score = Math.min(score, 2);
+  if (gpuTier === 'software') score = Math.min(score, 0);
 
   const tier: QualityTier =
     score >= 4 ? 'ultra' : score >= 3 ? 'high' : score >= 2 ? 'medium' : 'low';
@@ -78,4 +89,35 @@ export const computeQuality = (signals: QualitySignals): QualityProfile => {
     ...PROFILES[tier],
     autoRotate: !reducedMotion,
   };
+};
+
+/**
+ * Best-effort read of the unmasked GPU name. The extension is optional and
+ * some browsers hide it, so every failure path degrades to `unknown`.
+ */
+export const detectGpuTier = (): GpuTier => {
+  try {
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl2');
+    if (!gl) return 'unknown';
+
+    const extension = gl.getExtension('WEBGL_debug_renderer_info');
+    const renderer = extension
+      ? String(gl.getParameter(extension.UNMASKED_RENDERER_WEBGL))
+      : '';
+    const name = renderer.toLowerCase();
+
+    if (/swiftshader|llvmpipe|software|basic render|microsoft basic/.test(name)) {
+      return 'software';
+    }
+    if (/nvidia|geforce|quadro|rtx|gtx|radeon rx|arc a\d/.test(name)) {
+      return 'discrete';
+    }
+    if (/intel|uhd|iris|radeon graphics|vega \d+ graphics|mali|adreno/.test(name)) {
+      return 'integrated';
+    }
+    return 'unknown';
+  } catch {
+    return 'unknown';
+  }
 };

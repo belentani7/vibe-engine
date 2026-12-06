@@ -7,6 +7,7 @@ const base = {
   reducedMotion: false,
   viewportWidth: 1600,
   webgl2: true,
+  gpuTier: 'discrete' as const,
 };
 
 describe('computeQuality', () => {
@@ -52,6 +53,18 @@ describe('computeQuality', () => {
   it('never exceeds the device pixel ratio cap', () => {
     const profile = computeQuality({ ...base, devicePixelRatio: 4 });
     expect(profile.maxPixelRatio).toBeLessThanOrEqual(2);
+  });
+
+  it('caps integrated GPUs at medium regardless of CPU signals', () => {
+    const profile = computeQuality({ ...base, gpuTier: 'integrated' });
+    expect(profile.tier).toBe('medium');
+    expect(profile.bloom).toBe(false);
+  });
+
+  it('forces low for software rasterizers', () => {
+    const profile = computeQuality({ ...base, gpuTier: 'software' });
+    expect(profile.tier).toBe('low');
+    expect(profile.bloom).toBe(false);
   });
 
   it('is deterministic for identical signals', () => {

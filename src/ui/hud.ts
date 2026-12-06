@@ -13,23 +13,25 @@ const MARKUP = `
         y activa el drone a 432&nbsp;Hz.</p>
     </header>
 
-    <div class="hud__controls" role="group" aria-label="Controles de la escena">
-      <button type="button" class="btn" data-action="sound" aria-pressed="false">
-        <span class="btn__key" aria-hidden="true">01</span><span class="btn__label" data-label="sound">Sonido</span>
-      </button>
-      <button type="button" class="btn" data-action="pause" aria-pressed="false">
-        <span class="btn__key" aria-hidden="true">02</span><span class="btn__label" data-label="pause">Pausa</span>
-      </button>
-      <button type="button" class="btn" data-action="fullscreen" aria-pressed="false">
-        <span class="btn__key" aria-hidden="true">03</span><span class="btn__label" data-label="fullscreen">Pantalla</span>
-      </button>
-    </div>
+    <div class="hud__footer">
+      <div class="hud__controls" role="group" aria-label="Controles de la escena">
+        <button type="button" class="btn" data-action="sound" aria-pressed="false">
+          <span class="btn__key" aria-hidden="true">01</span><span class="btn__label" data-label="sound">Sonido</span>
+        </button>
+        <button type="button" class="btn" data-action="pause" aria-pressed="false">
+          <span class="btn__key" aria-hidden="true">02</span><span class="btn__label" data-label="pause">Pausa</span>
+        </button>
+        <button type="button" class="btn" data-action="fullscreen" aria-pressed="false">
+          <span class="btn__key" aria-hidden="true">03</span><span class="btn__label" data-label="fullscreen">Pantalla</span>
+        </button>
+      </div>
 
-    <footer class="hud__status">
-      <span class="stat"><b data-fps>0</b> fps</span>
-      <span class="stat">calidad <b data-quality>—</b></span>
-      <span class="hint">drag · orbit&nbsp;&nbsp;|&nbsp;&nbsp;scroll · zoom</span>
-    </footer>
+      <footer class="hud__status">
+        <span class="stat"><b data-fps>0</b> fps</span>
+        <span class="stat">calidad <b data-quality>—</b></span>
+        <span class="hint">drag · orbit&nbsp;&nbsp;|&nbsp;&nbsp;scroll · zoom</span>
+      </footer>
+    </div>
   </div>
   <div class="loader" data-loader><span>Calibrando el cosmos…</span></div>
 `;

@@ -78,7 +78,7 @@ export class Galaxy {
       const point = spiralPoint(
         i,
         particleCount,
-        { armCount: arms, radius, spin: 1.35, randomness: 0.32, thickness: 0.7 },
+        { armCount: arms, radius, spin: 1.6, randomness: 0.14, thickness: 0.55 },
         random,
       );
 
@@ -121,7 +121,7 @@ export class Galaxy {
     points.frustumCulled = false;
     this.object.add(points);
 
-    const coreGeometry = new THREE.IcosahedronGeometry(0.32, 3);
+    const coreGeometry = new THREE.IcosahedronGeometry(0.24, 3);
     const coreMaterial = new THREE.MeshBasicMaterial({ color: 0xfff6e0 });
     const core = new THREE.Mesh(coreGeometry, coreMaterial);
     this.object.add(core);

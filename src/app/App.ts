@@ -6,7 +6,7 @@ import { PostFX } from '../scene/postfx';
 import { Starfield } from '../scene/starfield';
 import { Hud } from '../ui/hud';
 import { damp } from '../utils/math';
-import { computeQuality, type QualityProfile } from './quality';
+import { computeQuality, detectGpuTier, type QualityProfile } from './quality';
 
 const TIER_LABEL: Record<QualityProfile['tier'], string> = {
   ultra: 'ultra',
@@ -54,7 +54,7 @@ export class App {
   private readonly postfx: PostFX | null;
   private readonly audio = new AmbientAudio();
   private readonly hud: Hud;
-  private readonly clock = new THREE.Clock();
+  private readonly timer = new THREE.Timer();
   private readonly resizeObserver: ResizeObserver;
 
   private raf = 0;
@@ -75,6 +75,7 @@ export class App {
       reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
       viewportWidth: window.innerWidth,
       webgl2: supportsWebGL2(),
+      gpuTier: detectGpuTier(),
     });
 
     this.renderer = createRenderer(this.profile);
@@ -86,13 +87,13 @@ export class App {
     const height = Math.max(1, this.container.clientHeight || window.innerHeight);
 
     this.scene.background = new THREE.Color(0x03020a);
-    this.camera = new THREE.PerspectiveCamera(58, width / height, 0.1, 400);
-    this.camera.position.set(0, 3.2, 9.5);
+    this.camera = new THREE.PerspectiveCamera(55, width / height, 0.1, 400);
+    this.camera.position.set(0, 5.6, 11);
 
     this.galaxy = new Galaxy({
       particleCount: this.profile.particleCount,
-      radius: 9,
-      arms: 5,
+      radius: 10,
+      arms: 4,
       seed: 432,
     });
     this.galaxy.setPixelRatio(this.renderer.getPixelRatio());
@@ -109,8 +110,8 @@ export class App {
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.05;
     this.controls.enablePan = false;
-    this.controls.minDistance = 3.5;
-    this.controls.maxDistance = 26;
+    this.controls.minDistance = 4;
+    this.controls.maxDistance = 32;
     this.controls.autoRotate = this.profile.autoRotate;
     this.controls.autoRotateSpeed = 0.35;
     this.controls.target.set(0, 0, 0);
@@ -136,13 +137,15 @@ export class App {
   start(): void {
     if (this.running) return;
     this.running = true;
-    this.clock.start();
+    this.timer.reset();
+    this.timer.connect(document);
     this.raf = requestAnimationFrame(this.frame);
   }
 
   private frame = (): void => {
     this.raf = requestAnimationFrame(this.frame);
-    const delta = Math.min(this.clock.getDelta(), 0.05);
+    this.timer.update();
+    const delta = Math.min(this.timer.getDelta(), 0.05);
 
     if (!this.paused) {
       this.elapsed += delta;
@@ -201,7 +204,6 @@ export class App {
   private togglePause(): void {
     this.paused = !this.paused;
     this.hud.setPaused(this.paused);
-    this.clock.getDelta();
   }
 
   private toggleFullscreen = async (): Promise<void> => {
@@ -227,7 +229,6 @@ export class App {
       return;
     }
     if (this.running && this.raf === 0) {
-      this.clock.getDelta();
       this.raf = requestAnimationFrame(this.frame);
     }
   };
@@ -276,6 +277,7 @@ export class App {
     this.renderer.domElement.removeEventListener('webglcontextlost', this.onContextLost);
     this.renderer.domElement.removeEventListener('webglcontextrestored', this.onContextRestored);
 
+    this.timer.dispose();
     this.controls.dispose();
     this.galaxy.dispose();
     this.starfield.dispose();
