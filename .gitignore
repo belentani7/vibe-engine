@@ -31,3 +31,6 @@ Thumbs.db
 
 .vercel
 .env*
+
+# scratch clones (third-party repositories, not part of the product)
+clones/
