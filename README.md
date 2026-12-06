@@ -1,0 +1,96 @@
+# BELENTANI · Vibe Engine
+
+Un núcleo galáctico procedural en tiempo real: **WebGL2 + Three.js + GLSL**, audio reactivo a **432 Hz** y calidad adaptativa por dispositivo. Construido para durar en hardware modesto (incluida una Intel UHD 620) sin sacrificar presencia visual.
+
+![stack](https://img.shields.io/badge/WebGL2-Three.js-7cf7ff?style=flat-square)
+![lang](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square)
+![build](https://img.shields.io/badge/Vite-8-646cff?style=flat-square)
+![tests](https://img.shields.io/badge/Vitest-unit-6e9f18?style=flat-square)
+
+---
+
+## Qué es
+
+Una sola escena, sin dependencias de red en runtime:
+
+- **Galaxia espiral procedural** de hasta 240 000 partículas generadas de forma determinista (`seed = 432`).
+- **Shaders GLSL propios**: tamaño de punto por perspectiva, parpadeo por fase y núcleo luminoso aditivo.
+- **Audio reactivo opcional**: drone a 216 / 432 / 648 Hz con analizador en tiempo real que modula brillo, bloom y velocidad de rotación. Solo se activa con un gesto del usuario.
+- **Calidad adaptativa**: elige entre `ultra`, `alta`, `media` y `baja` según núcleos, DPR, ancho de viewport, soporte de WebGL2 y `prefers-reduced-motion`.
+- **Accesibilidad**: controles con etiqueta, `aria-pressed`, foco visible, `prefers-reduced-motion`, fallback sin WebGL y aviso ante pérdida de contexto.
+- **Gestión de ciclo de vida**: pausa al ocultar la pestaña, `dispose()` completo de geometrías, materiales, composer y audio.
+
+## Controles
+
+| Acción | Ratón / teclado |
+| --- | --- |
+| Orbitar | arrastrar |
+| Zoom | rueda |
+| Sonido | botón `01` o tecla `S` |
+| Pausa | botón `02` o `Espacio` |
+| Pantalla completa | botón `03` o tecla `F` |
+
+## Arranque
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+```
+
+Producción:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Verificación
+
+```bash
+npm run typecheck   # tsc --noEmit (strict, sin any implícitos)
+npm run test:run    # Vitest: calidad adaptativa + matemática procedural
+npm run build       # bundle de producción
+npm run check       # las tres cosas en orden
+```
+
+La integración continua (`.github/workflows/ci.yml`) ejecuta `typecheck`, tests y build en cada push y pull request. El despliegue (`.github/workflows/deploy.yml`) publica `dist/` en GitHub Pages; `vercel.json` permite el mismo build en Vercel sin configuración extra.
+
+## Arquitectura
+
+```
+src/
+├── main.ts                 # arranque + fallback fatal
+├── styles.css              # HUD editorial, responsive, reduced-motion
+├── app/
+│   ├── App.ts              # orquestación: escena, loop, resize, ciclo de vida
+│   └── quality.ts          # perfil de calidad determinista (testeable)
+├── scene/
+│   ├── galaxy.ts           # BufferGeometry + ShaderMaterial (GLSL)
+│   ├── starfield.ts        # estrellas de fondo
+│   └── postfx.ts           # EffectComposer + UnrealBloom + OutputPass
+├── audio/
+│   └── ambient.ts          # drone 432 Hz + AnalyserNode (opt-in)
+├── ui/
+│   └── hud.ts              # overlay accesible y estado
+└── utils/
+    └── math.ts             # clamp, lerp, damp, PRNG mulberry32, espiral
+```
+
+## Decisiones de rendimiento
+
+- `devicePixelRatio` limitado por perfil (máx. 2) para no renderizar a 4K en un panel 1080p.
+- Bloom **solo** en perfiles `ultra`/`alta`; en el resto se renderiza directo.
+- El loop se detiene con la pestaña oculta y `delta` se limita a 50 ms para evitar saltos.
+- Geometría generada una vez; el movimiento ocurre en shader y en una rotación de grupo.
+
+## Alcance y límites
+
+- Esto es una **pieza visual**, no un producto con backend ni cuentas. No recoge datos, no usa cookies y no llama a servicios externos.
+- El audio es un drone sintético generado en el navegador; no reproduce archivos.
+- Los números de partículas son presupuestos de render, no benchmarks universales: el rendimiento real depende de GPU, driver y resolución.
+
+## Autor
+
+**Pedro Belentani** — `belentani7` · [github.com/belentani7](https://github.com/belentani7) · Barcelona / São Paulo
+
+Construido con agentes de IA y revisión humana. Licencia del repositorio: ver `package.json`.

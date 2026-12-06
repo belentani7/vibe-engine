@@ -1,0 +1,42 @@
+{
+  "name": "belentani-vibe-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vibe Engine — a procedural, audio-reactive WebGL2 galaxy by Pedro Belentani.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "check": "npm run typecheck && npm run test:run && npm run build"
+  },
+  "keywords": [
+    "webgl",
+    "webgl2",
+    "threejs",
+    "glsl",
+    "shaders",
+    "vite",
+    "typescript",
+    "generative-art"
+  ],
+  "author": "Pedro Belentani <belentani7studio@proton.com> (https://github.com/belentani7)",
+  "license": "ISC",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  }
+}

@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+coverage/
+
+# local env & secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# logs & caches
+*.log
+.aider*
+.kilo/
+.vite/
+.cache/
+
+# editors / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
