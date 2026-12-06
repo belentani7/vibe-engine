@@ -1,11 +1,18 @@
 # BELENTANI · Vibe Engine
 
+**[▶ Demo en vivo](https://belentani7.github.io/vibe-engine/)** · [www.belentani.es/vibe-engine](https://www.belentani.es/vibe-engine/)
+
+![Vibe Engine — galaxia procedural en WebGL2](docs/preview.png)
+
+<sub>Captura real del build de producción en Chrome headless con rasterizador software; por eso la calidad adaptativa se resuelve como <code>baja</code>.</sub>
+
 Un núcleo galáctico procedural en tiempo real: **WebGL2 + Three.js + GLSL**, audio reactivo a **432 Hz** y calidad adaptativa por dispositivo. Construido para durar en hardware modesto (incluida una Intel UHD 620) sin sacrificar presencia visual.
 
 ![stack](https://img.shields.io/badge/WebGL2-Three.js-7cf7ff?style=flat-square)
 ![lang](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square)
 ![build](https://img.shields.io/badge/Vite-8-646cff?style=flat-square)
 ![tests](https://img.shields.io/badge/Vitest-unit-6e9f18?style=flat-square)
+![deploy](https://img.shields.io/badge/GitHub%20Pages-live-2ea44f?style=flat-square)
 
 ---
 
