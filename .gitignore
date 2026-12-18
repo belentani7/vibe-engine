@@ -31,3 +31,14 @@ Thumbs.db
 
 .vercel
 .env*
+
+# Generated OS metadata, Python bytecode and HTML reports
+._*
+__MACOSX/
+Desktop.ini
+desktop.ini
+__pycache__/
+*.pyc
+*.pyo
+htmlcov/
+playwright-report/
