@@ -26,11 +26,11 @@
   "author": "Pedro Belentani <belentani7studio@proton.com> (https://github.com/belentani7)",
   "license": "ISC",
   "dependencies": {
-    "three": "^0.187.0"
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
-    "@types/three": "^0.187.0",
+    "@types/three": "^0.188.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
