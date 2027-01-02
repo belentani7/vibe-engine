@@ -42,3 +42,6 @@ __pycache__/
 *.pyo
 htmlcov/
 playwright-report/
+
+# Personal development artifacts (not product files)
+/.cursorrules
